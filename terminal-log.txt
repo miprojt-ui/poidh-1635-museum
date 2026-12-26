@@ -1,0 +1,15 @@
+$ cd ~/agente-ingresos
+$ grep -n "taskmarket-cli" skills/ingresos/opportunity-monitor.mjs
+876:    "/tmp/opencode/taskmarket-cli/node_modules/.bin/taskmarket",
+880:      env: { ...process.env, TASKMARKET_HOME: `${root}/credentials/taskmarket-cli` },
+$ ls /tmp/opencode/taskmarket-cli/node_modules/.bin/taskmarket
+ls: no se puede acceder a '/tmp/opencode/taskmarket-cli/node_modules/.bin/taskmarket': No existe el archivo o directorio
+$ ls -l /tmp/opencode/tm-cli/node_modules/.bin/taskmarket
+lrwxrwxrwx 1 wn wn 41 Dec 23 02:28 /tmp/opencode/tm-cli/node_modules/.bin/taskmarket -> ../@lucid-agents/taskmarket/dist/index.js
+$ /tmp/opencode/tm-cli/node_modules/.bin/taskmarket --version
+1.87.0
+$ sed -n "895,898p" skills/ingresos/opportunity-monitor.mjs
+  previous.taskMarketActionIds = items.map((action) => action.id || `${action.taskId}:${action.type}:${action.action}`);
+} catch {
+  // Un fallo de lectura no debe borrar el último estado válido de acciones.
+}
